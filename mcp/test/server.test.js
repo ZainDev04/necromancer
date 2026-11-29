@@ -67,6 +67,22 @@ test('invalid input is rejected without crashing the server', async () => {
   }
 });
 
+test('findRepoRoot finds a user project folder with its own .kiro directory', () => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const project = fs.mkdtempSync(path.join(os.tmpdir(), 'necromancer-project-'));
+  try {
+    fs.mkdirSync(path.join(project, '.kiro'));
+    const nested = path.join(project, 'src', 'deep');
+    fs.mkdirSync(nested, { recursive: true });
+    const expected = fs.realpathSync(project);
+    assert.equal(fs.realpathSync(findRepoRoot(project)), expected);
+    assert.equal(fs.realpathSync(findRepoRoot(nested)), expected);
+  } finally {
+    fs.rmSync(project, { recursive: true, force: true });
+  }
+});
+
 test('findRepoRoot walks up to the folder containing .kiro', () => {
   assert.equal(findRepoRoot(path.join(repoRoot, 'mcp', 'lib')), repoRoot);
   assert.throws(() => findRepoRoot(path.parse(repoRoot).root), /Could not find the repository root/);

@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 const { execFile } = require('node:child_process');
 const crypto = require('node:crypto');
 const fs = require('node:fs');
@@ -38,6 +38,15 @@ function chooseVersion(packument, version) {
 }
 
 /**
+ * Returns a copy of an environment without npm's own variables (npm_config_*, npm_lifecycle_*, ...).
+ * npx sets them, and they would change how the child `npm install` behaves.
+ * @param {NodeJS.ProcessEnv} env
+ * @returns {NodeJS.ProcessEnv}
+ */
+function cleanNpmEnv(env) {
+  return Object.fromEntries(Object.entries(env).filter(([key]) => !key.toLowerCase().startsWith('npm_')));
+}
+/**
  * Runs `npm install` in a folder.
  * @param {string} cwd
  * @returns {Promise<void>}
@@ -53,7 +62,7 @@ function npmInstall(cwd) {
     execFile(
       command,
       args,
-      { cwd, timeout: INSTALL_TIMEOUT_MS, windowsHide: true, maxBuffer: 4 * 1024 * 1024 },
+      { cwd, env: cleanNpmEnv(process.env), timeout: INSTALL_TIMEOUT_MS, windowsHide: true, maxBuffer: 4 * 1024 * 1024 },
       (error, stdout, stderr) => {
         if (!error) return resolve();
         const reason = error.killed
@@ -258,4 +267,4 @@ async function autopsy(input, context) {
   return lines.join('\n');
 }
 
-module.exports = { autopsy };
+module.exports = { autopsy, cleanNpmEnv };

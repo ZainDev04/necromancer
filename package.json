@@ -4,6 +4,9 @@
   "private": true,
   "description": "Raises abandoned npm packages from the dead and proves the rewrite behaves the same.",
   "license": "MIT",
+  "bin": {
+    "necromancer-mcp": "mcp/server.js"
+  },
   "engines": {
     "node": ">=22"
   },

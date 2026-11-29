@@ -99,6 +99,10 @@ Both hooks are in `.kiro/hooks/` and run when a file is saved.
 - `prove-on-save.json` fires when a `.js` file under `crypt/<package>/risen/` is saved. It asks the agent to run `prove` for that package and report the equivalence runs, the exploits blocked, the mutants caught and the verdict. If a property fails, it explains the counterexample.
 - `rescan-graveyard.json` fires when `demo/haunted-app/package.json` is saved. It asks the agent to run `graveyard_scan`, write `site/data/graveyard.json` and list any package whose status changed.
 
+## Install as a Kiro Power
+
+We also ship Necromancer as a Kiro Power. See [power/README.md](power/README.md) for the install steps.
+
 ## Repository layout
 
 - `.kiro/`: steering files, specs, hooks and MCP settings

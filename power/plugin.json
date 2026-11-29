@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "necromancer",
+  "version": "1.0.0",
+  "description": "Raises abandoned npm packages from the dead and proves with property-based tests that the rewrite behaves the same, minus its known security hole.",
+  "author": {
+    "name": "Zain, Huzaifa and Maaz",
+    "url": "https://github.com/ZainDev04/necromancer"
+  },
+  "keywords": ["necromancer", "abandoned npm package", "dead dependency", "resurrect package", "npm vulnerability", "prototype pollution", "property-based testing", "mutation testing"],
+  "homepage": "https://zaindev04.github.io/necromancer/",
+  "repository": "https://github.com/ZainDev04/necromancer",
+  "license": "MIT"
+}

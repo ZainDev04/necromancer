@@ -67,4 +67,4 @@ Work in this order. Each task is small enough for one Kiro run in Default mode. 
 
 - [ ] 11. (extra) Raise `lodash.pick` 4.4.0 the same way as task 8.
 
-- [ ] 12. (extra) Package as a Kiro Power (MCP server, steering and hooks) following Kiro's current Powers documentation.
+- [x] 12. (extra) Package as a Kiro Power (MCP server, steering and hooks) following Kiro's current Powers documentation.
