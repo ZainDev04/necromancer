@@ -60,14 +60,38 @@ npm install
 npm test
 ```
 
-Open the folder in Kiro. It reads `.kiro/settings/mcp.json` and starts the server. Then ask Kiro's agent:
+Open the folder in Kiro. It reads `.kiro/settings/mcp.json` and starts the server:
+
+```json
+{
+  "mcpServers": {
+    "necromancer": {
+      "command": "node",
+      "args": ["mcp/server.js"],
+      "disabled": false,
+      "autoApprove": ["graveyard_scan", "prove"]
+    }
+  }
+}
+```
+
+`autopsy` is not auto-approved, because it installs a package and writes files. Kiro asks before each call. If the server does not show up in Kiro's MCP panel, reload the window (Ctrl+Shift+P, "Reload Window"). Do the same after changing the server code, so Kiro starts the new version.
+
+Then ask Kiro's agent:
 
 1. "Run graveyard_scan on demo/haunted-app/package.json."
-2. "Run autopsy on lodash.set 4.3.2."
-3. "Raise lodash.set, following its spec and the necromancy rules."
+2. "Run autopsy on lodash.set 4.3.2." This installs the original into `crypt/lodash.set/` and writes the starter spec and test harness.
+3. "Raise lodash.set, following its spec and the necromancy rules." Kiro reads the original, completes the spec and writes `crypt/lodash.set/risen/index.js`.
 4. "Run prove on lodash.set."
 
 Results are written to `site/data/`, and the Graveyard page in `site/` shows them.
+
+### Hooks
+
+Both hooks are in `.kiro/hooks/` and run when a file is saved.
+
+- `prove-on-save.json` fires when a `.js` file under `crypt/<package>/risen/` is saved. It asks the agent to run `prove` for that package and report the equivalence runs, the exploits blocked, the mutants caught and the verdict. If a property fails, it explains the counterexample.
+- `rescan-graveyard.json` fires when `demo/haunted-app/package.json` is saved. It asks the agent to run `graveyard_scan`, write `site/data/graveyard.json` and list any package whose status changed.
 
 ## Repository layout
 
