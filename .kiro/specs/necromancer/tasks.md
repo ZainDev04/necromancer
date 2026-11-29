@@ -1,4 +1,4 @@
-# Implementation Plan
+﻿# Implementation Plan
 
 Work in this order. Each task is small enough for one Kiro run in Default mode. Run `npm test` after every task. Tasks marked (extra) are cut first if time or credits run short.
 
@@ -25,12 +25,12 @@ Work in this order. Each task is small enough for one Kiro run in Default mode. 
   - Implement as in the design; run it on `demo/haunted-app/package.json`; commit the resulting `site/data/graveyard.json`.
   - _Requirements: 2.1 to 2.7_
 
-- [ ] 5. `autopsy`
-  - [ ] 5.1 Templates in `mcp/templates/`: `equivalence.test.js` (harness), `arbitraries.js`, `exploits.js`, spec skeleton.
+- [x] 5. `autopsy`
+  - [x] 5.1 Templates in `mcp/templates/`: `equivalence.test.js` (harness), `arbitraries.js`, `exploits.js`, spec skeleton.
     - _Requirements: 3.3, 3.4, 4.1 to 4.5_
-  - [ ] 5.2 `mcp/lib/list-exports.js` (child process) and the `autopsy` tool, including the refresh rule.
+  - [x] 5.2 `mcp/lib/list-exports.js` (child process) and the `autopsy` tool, including the refresh rule.
     - _Requirements: 3.1, 3.2, 3.5, 3.6_
-  - [ ] 5.3 Run `autopsy` for `lodash.set` 4.3.2 and check the crypt folder and spec skeleton.
+  - [x] 5.3 Run `autopsy` for `lodash.set` 4.3.2 and check the crypt folder and spec skeleton.
     - _Requirements: 3.1 to 3.6_
 
 - [ ] 6. `prove`
