@@ -5,47 +5,126 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Necromancer: raising dead npm packages</title>
   <meta name="description" content="Necromancer rebuilds abandoned npm packages as clean modern code and proves they behave the same, with the security hole closed.">
+  <meta name="theme-color" content="#0f0e13">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;display=swap">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#graveyard">Skip to the graveyard</a>
 
-  <header class="site-header">
-    <h1>Necromancer</h1>
-    <p class="pitch">We raise abandoned npm packages from the dead. The new version behaves like the old one, and the known security hole is closed. We prove it with tests.</p>
+  <header class="hero">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="moon" aria-hidden="true"></div>
+    <div class="fog fog-back" aria-hidden="true"></div>
+    <svg class="hill" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <defs>
+        <path id="s-arch" d="M0 70V20a20 20 0 0 1 40 0v50z"/>
+        <path id="s-round" d="M0 70V14Q0 0 14 0h12q14 0 14 14v56z"/>
+        <path id="s-cross" d="M16 70V32H3V19h13V3h12v16h13v13H28v38z"/>
+        <path id="s-slab" d="M0 70V16L7 0h26l7 16v54z"/>
+      </defs>
+      <g fill="#1a1627">
+        <path d="M0 320V180C180 150 340 196 560 172S980 120 1200 160s280 8 400-20V320z"/>
+        <use href="#s-arch" x="70" y="140" transform="translate(70 140) scale(.8) translate(-70 -140)"/>
+        <use href="#s-cross" x="250" y="136"/>
+        <use href="#s-slab" x="470" y="124" transform="translate(470 124) scale(.9) translate(-470 -124)"/>
+        <use href="#s-round" x="700" y="106"/>
+        <use href="#s-arch" x="930" y="86" transform="translate(930 86) scale(.85) translate(-930 -86)"/>
+        <use href="#s-cross" x="1120" y="94"/>
+        <use href="#s-slab" x="1330" y="106" transform="translate(1330 106) scale(.9) translate(-1330 -106)"/>
+        <use href="#s-arch" x="1510" y="92" transform="translate(1510 92) scale(.8) translate(-1510 -92)"/>
+      </g>
+      <g fill="#0f0e13">
+        <path d="M0 320V250C200 214 380 262 620 238S1020 198 1240 232s260 0 360-22V320z"/>
+        <use href="#s-round" x="40" y="196" transform="translate(40 196) scale(1.2) translate(-40 -196)"/>
+        <use href="#s-arch" x="170" y="200" transform="translate(170 200) scale(1.1) translate(-170 -200)"/>
+        <use href="#s-slab" x="330" y="196" transform="translate(330 196) scale(1.3) translate(-330 -196)"/>
+        <use href="#s-cross" x="520" y="206" transform="translate(520 206) scale(1.15) translate(-520 -206)"/>
+        <use href="#s-arch" x="760" y="184" transform="translate(760 184) scale(1.25) translate(-760 -184)"/>
+        <use href="#s-round" x="990" y="170" transform="translate(990 170) scale(1.1) translate(-990 -170)"/>
+        <use href="#s-cross" x="1180" y="184" transform="translate(1180 184) scale(1.3) translate(-1180 -184)"/>
+        <use href="#s-slab" x="1370" y="176" transform="translate(1370 176) scale(1.2) translate(-1370 -176)"/>
+        <use href="#s-arch" x="1520" y="176" transform="translate(1520 176) scale(1.1) translate(-1520 -176)"/>
+      </g>
+    </svg>
+    <div class="fog fog-front" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <h1>Necromancer</h1>
+      <p class="pitch">We raise abandoned npm packages from the dead. The new version behaves like the old one, and the known security hole is closed. We prove it with tests.</p>
+      <p id="hero-headline" class="hero-headline" hidden></p>
+      <p class="actions">
+        <a class="btn btn-primary" href="#proof">See the proof</a>
+        <a class="btn btn-ghost" id="hero-repo" href="https://github.com/ZainDev04/necromancer">Source on GitHub</a>
+      </p>
+    </div>
   </header>
 
   <main>
-    <section aria-labelledby="how-title" class="how">
-      <h2 id="how-title">How it works</h2>
-      <ol class="steps">
-        <li><strong>Scan</strong><span>We read your dependencies and check each one against npm and the OSV vulnerability database.</span></li>
-        <li><strong>Autopsy</strong><span>We download the dead package and write a spec of exactly how it behaves.</span></li>
-        <li><strong>Raise</strong><span>Kiro rewrites the package as clean modern code with no dependencies.</span></li>
-        <li><strong>Prove</strong><span>We run thousands of random inputs through both versions and try the attack on each.</span></li>
-      </ol>
-    </section>
+    <div class="wrap">
+      <div id="errors" role="alert"></div>
+    </div>
 
     <section id="graveyard" aria-labelledby="yard-title" class="yard" tabindex="-1">
-      <h2 id="yard-title">The graveyard</h2>
-      <p id="yard-meta" class="muted" aria-live="polite">Loading the graveyard...</p>
-      <div id="errors" role="alert"></div>
-      <ul id="tombs" class="tombs"></ul>
-      <noscript><p class="notice">This page needs JavaScript to show the graveyard. The data is in <a href="data/graveyard.json">data/graveyard.json</a>.</p></noscript>
+      <div class="wrap">
+        <h2 id="yard-title">The graveyard</h2>
+        <p id="yard-meta" class="muted lead" aria-live="polite">Loading the graveyard...</p>
+        <ul id="tombs" class="tombs"></ul>
+        <noscript><p class="notice">This page needs JavaScript to show the graveyard. The data is in <a href="data/graveyard.json">data/graveyard.json</a>.</p></noscript>
+      </div>
+      <div class="ground" aria-hidden="true"></div>
     </section>
 
     <section id="proof" aria-labelledby="proof-title" class="proof" tabindex="-1">
-      <h2 id="proof-title">Proof</h2>
-      <div id="proof-body" aria-live="polite">
-        <p class="muted">Select a risen tombstone to see its proof.</p>
+      <div class="wrap">
+        <h2 id="proof-title">Proof</h2>
+        <div id="proof-body" aria-live="polite">
+          <p class="muted">Select a risen tombstone to see its proof.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="how-title" class="how">
+      <div class="wrap">
+        <h2 id="how-title">How it works</h2>
+        <ol class="path">
+          <li>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false"><circle cx="21" cy="21" r="12"/><path d="M30 30l12 12"/><path d="M15 21h12M21 15v12"/></svg>
+            </span>
+            <span class="step-text"><strong>Scan</strong><span>We read your dependencies and check each one against npm and the OSV vulnerability database.</span></span>
+          </li>
+          <li>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false"><path d="M24 6C15 6 9 12 9 20c0 5 2 8 6 10v8h18v-8c4-2 6-5 6-10 0-8-6-14-15-14z"/><circle cx="18" cy="22" r="3.5"/><circle cx="30" cy="22" r="3.5"/><path d="M21 38v-4M27 38v-4"/></svg>
+            </span>
+            <span class="step-text"><strong>Autopsy</strong><span>We download the dead package and write a spec of exactly how it behaves.</span></span>
+          </li>
+          <li>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false"><path d="M5 41h38"/><path d="M24 35V9"/><path d="M14 19l10-10 10 10"/><path d="M12 41c2-4 6-6 12-6s10 2 12 6"/></svg>
+            </span>
+            <span class="step-text"><strong>Raise</strong><span>Kiro rewrites the package as clean modern code with no dependencies.</span></span>
+          </li>
+          <li>
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false"><path d="M24 5l15 6v12c0 10-6 16-15 20C15 39 9 33 9 23V11z"/><path d="M17 24l5 5 10-11"/></svg>
+            </span>
+            <span class="step-text"><strong>Prove</strong><span>We run thousands of random inputs through both versions and try the attack on each.</span></span>
+          </li>
+        </ol>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>Built for Kiroween 2026, category Resurrection. Source: <a id="repo-link" href="https://github.com/ZainDev04/necromancer">github.com/ZainDev04/necromancer</a>.</p>
-    <p class="muted">Original packages are used only as test references, under their own licences.</p>
+    <div class="wrap">
+      <p>Built for Kiroween 2026, category Resurrection. Source: <a id="repo-link" href="https://github.com/ZainDev04/necromancer">github.com/ZainDev04/necromancer</a>.</p>
+      <p class="muted">Original packages are used only as test references, under their own licences.</p>
+    </div>
   </footer>
 </body>
 </html>
