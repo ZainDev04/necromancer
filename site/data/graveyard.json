@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-11-29T11:13:45.526Z",
+  "scannedAt": "2026-11-29T12:10:40.794Z",
   "project": "haunted-app",
   "packages": [
     {
@@ -65,7 +65,7 @@
         }
       ],
       "status": "haunted",
-      "risen": false,
+      "risen": true,
       "error": null
     },
     {

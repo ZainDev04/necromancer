@@ -76,6 +76,10 @@
     return nf.format(n) + ' ' + word + (n === 1 ? '' : 's');
   }
 
+  function yearsText(n) {
+    if (n === 0) return 'Released this year';
+    return plural(n, 'year') + ' since release';
+  }
   /** A package is risen when its proof report exists and passed. */
   function isRisen(pkg, proofs) {
     const proof = proofs[pkg.name];
@@ -115,7 +119,7 @@
       node.appendChild(el('span', 'facts', 'Scan error: ' + pkg.error));
     } else {
       node.appendChild(el('span', 'facts',
-        plural(pkg.yearsSinceRelease, 'year') + ' since release'));
+        yearsText(pkg.yearsSinceRelease)));
       node.appendChild(el('span', 'facts',
         nf.format(pkg.weeklyDownloads) + ' downloads a week'));
     }
@@ -124,7 +128,8 @@
     if (cves.length) {
       const shown = cves.slice(0, 3).join(', ');
       const more = cves.length > 3 ? ' and ' + (cves.length - 3) + ' more' : '';
-      node.appendChild(el('span', 'cves', plural(cves.length, 'known hole') + ': ' + shown + more));
+      const label = risen ? 'Hole closed: ' + shown + more : plural(cves.length, 'known hole') + ': ' + shown + more;
+      node.appendChild(el('span', risen ? 'cves closed' : 'cves', label));
     }
 
     node.appendChild(el('span', 'badge', BADGES[status] || status));
@@ -209,6 +214,26 @@
       table.appendChild(tbody);
       wrap.appendChild(table);
       card.appendChild(wrap);
+      // Stacked cards for narrow screens; CSS shows one of table or cards.
+      const list = el('ul', 'exploit-cards');
+      list.setAttribute('aria-label', 'Exploit results');
+      exploits.forEach(function (e) {
+        const item = el('li');
+        item.appendChild(el('strong', 'ex-name', e.id));
+        const rows = [
+          ['CVE', e.cve || 'none', ''],
+          ['Original', e.original === 'attacked' ? 'Works on original' : String(e.original), e.original === 'attacked' ? 'res-bad' : ''],
+          ['Risen', e.risen === 'blocked' ? 'Blocked' : 'Still works', e.risen === 'blocked' ? 'res-good' : 'res-bad']
+        ];
+        rows.forEach(function (r) {
+          const row = el('p', 'ex-row');
+          row.appendChild(el('span', 'ex-label', r[0]));
+          row.appendChild(el('span', r[2], r[1]));
+          item.appendChild(row);
+        });
+        list.appendChild(item);
+      });
+      card.appendChild(list);
     }
 
     // Surviving mutants.
@@ -283,7 +308,7 @@
       plural(graveyard.packages.length, 'dependency').replace('dependencys', 'dependencies') + ', ' +
       nf.format(risenCount) + ' risen, ' + nf.format(hauntedCount) + ' still haunted.';
 
-    const order = { haunted: 0, dead: 1, risen: 2, alive: 3, unknown: 4 };
+    const order = { risen: 0, haunted: 1, dead: 2, alive: 3, unknown: 4 };
     const rows = graveyard.packages.map(function (p) { return { pkg: p, risen: isRisen(p, proofs) }; });
     rows.sort(function (a, b) {
       return (order[statusOf(a.pkg, a.risen)] - order[statusOf(b.pkg, b.risen)]) || a.pkg.name.localeCompare(b.pkg.name);
