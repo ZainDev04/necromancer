@@ -2,21 +2,21 @@
 
 Work in this order. Each task is small enough for one Kiro run in Default mode. Run `npm test` after every task. Tasks marked (extra) are cut first if time or credits run short.
 
-- [ ] 1. Project setup
+- [x] 1. Project setup
   - Create root `package.json` (name `necromancer`, private, `"engines": { "node": ">=22" }`, `"test": "node --test \"mcp/test/**/*.test.js\""`), add `@modelcontextprotocol/sdk`, `zod`, `fast-check` and `semver`.
   - Create `.kiro/settings/mcp.json` as in the design.
   - Create `demo/haunted-app/package.json` with `lodash.set` 4.3.2, `lodash.pick` 4.4.0, `xmldom` 0.6.0, `request` 2.88.2, `querystring` 0.2.1, and maintained packages `express`, `chalk` and `zod` (caret ranges).
   - _Requirements: 1.1, 8.1, 8.4_
 
-- [ ] 2. Shared helpers in `mcp/lib/`
-  - [ ] 2.1 `crypt-name.js`: npm name to folder name and back; property test P3.
+- [x] 2. Shared helpers in `mcp/lib/`
+  - [x] 2.1 `crypt-name.js`: npm name to folder name and back; property test P3.
     - _Requirements: 3.1_
-  - [ ] 2.2 `classify.js`: status, years since release, sorting; property tests P1, P2, P6.
+  - [x] 2.2 `classify.js`: status, years since release, sorting; property tests P1, P2, P6.
     - _Requirements: 2.3, 2.4, 2.6_
-  - [ ] 2.3 `npm-client.js` and `osv-client.js`: registry metadata, weekly downloads, OSV query, with injectable `fetch`, 10 second timeout and one retry; unit tests with recorded responses.
+  - [x] 2.3 `npm-client.js` and `osv-client.js`: registry metadata, weekly downloads, OSV query, with injectable `fetch`, 10 second timeout and one retry; unit tests with recorded responses.
     - _Requirements: 2.3, 2.7_
 
-- [ ] 3. MCP server skeleton
+- [x] 3. MCP server skeleton
   - `mcp/server.js` with stdio transport, three registered tools with input schemas, error results instead of crashes, logs on stderr only.
   - Check in Kiro that the server shows as connected and lists the three tools.
   - _Requirements: 1.1, 1.2, 1.3, 1.4_

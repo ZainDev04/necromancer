@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "necromancer": {
+      "command": "node",
+      "args": [
+        "mcp/server.js"
+      ],
+      "disabled": false,
+      "autoApprove": [
+        "graveyard_scan",
+        "prove"
+      ]
+    }
+  }
+}
