@@ -4,10 +4,17 @@ Raise abandoned npm packages from the dead with Kiro, and prove they still behav
 
 Built for Kiroween 2026 (Resurrection category).
 
-## Status
+## Live page
 
-The specs and steering files in `.kiro/` are written. The code is being built from `.kiro/specs/necromancer/tasks.md`, so the commands below describe the design until those tasks are ticked. Results will be added here after the first full proof run, and every number will come from that run.
+The Graveyard page is at https://zaindev04.github.io/necromancer/
 
+## Result: lodash.set 4.3.2
+
+`lodash.set` 4.3.2 has 1,956,262 downloads a week. Its last release was 10 years ago. The numbers below come from `site/data/graveyard.json` and `site/data/proofs/lodash.set.json`.
+
+- Equivalence: 10,000 of 10,000 random inputs gave the same result and the same changes to the arguments as the original.
+- Exploits: 4 of 4 attacks for CVE-2020-8203 work on the original and are blocked on the risen version.
+- Mutation: the tests caught 12 of 12 broken copies of the risen code (2,000 runs per mutant, seed 42). No mutant survived.
 ## The problem
 
 Many projects depend on npm packages that nobody maintains any more. Some have known security holes that will never get a fix. Rewriting one by hand is risky, because other code depends on its exact behaviour, including the odd edge cases.
@@ -72,11 +79,20 @@ Results are written to `site/data/`, and the Graveyard page in `site/` shows the
 
 ## How we used Kiro
 
-- Specs: we wrote requirements, design and tasks before any code, and Kiro builds one task at a time. `autopsy` creates a spec for each package it opens.
-- Steering: `necromancy-rules.md` is the contract for every resurrection. The other three files describe the product, the tech and the structure.
+- Specs: we wrote requirements, design and tasks for Necromancer in `.kiro/specs/necromancer/` before any code, and Kiro built one task at a time. `autopsy` started `.kiro/specs/resurrect-lodash.set/`, where Kiro listed every export and edge case of the original before it wrote the new code.
+- Steering: four files in `.kiro/steering/`. `necromancy-rules.md` is the contract for every resurrection. `product.md`, `tech.md` and `structure.md` describe the product, the tech and the repository.
 - Hooks: one runs `prove` when risen code is saved, and one runs `graveyard_scan` when the demo project's dependencies change.
 - MCP: the server does the work that needs exact, repeatable answers, and Kiro's agent does the work that needs judgement.
+- Property-based tests: fast-check generates the inputs. The same generators drive the equivalence check and the mutation step.
 
+### What the mutation step found
+
+The equivalence property passed with 10,000 runs on the first full proof. The mutants then showed gaps in the tests, not in the code. From "Behaviours found by testing" in the resurrect spec:
+
+- Symbol checks were untested. No generated path contained a symbol, or an object tagged as one, so mutants of `isSymbol` and `toKey` survived. We added both to the generators.
+- NaN equality was untested. A mutant that treated an existing number as equal to a stored `NaN` survived. We added a value generator in which `NaN`, `-0` and `undefined` are common.
+- Two redundant branches in the original could not be told apart from the new code by any input. We removed them from the risen code and did not weaken a test.
+- Read-only properties. The original is sloppy-mode code, so a strict-mode rewrite would throw where the original does not. We generate read-only properties, and the risen code uses `Reflect.set` to match.
 ## Team
 
 - Shaikh Muhammad Zain ([ZainDev04](https://github.com/ZainDev04))
@@ -85,4 +101,4 @@ Results are written to `site/data/`, and the Graveyard page in `site/` shows the
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). Original packages are used only as test references, under their own licences. Each risen package keeps the original licence and copyright notice.
+Necromancer is MIT, see [LICENSE](LICENSE). Original packages are used only as test references, under their own licences. The risen `lodash.set` keeps lodash's MIT licence and copyright notice in `crypt/lodash.set/risen/LICENSE`, with a line saying the code was rewritten for Necromancer in 2026.

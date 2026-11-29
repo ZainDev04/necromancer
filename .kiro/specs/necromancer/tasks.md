@@ -62,7 +62,7 @@ Work in this order. Each task is small enough for one Kiro run in Default mode. 
   - [x] 9.3 `.github/workflows/pages.yml`; enable GitHub Pages (source: GitHub Actions); check the live page.
     - _Requirements: 7.6_
 
-- [ ] 10. README
+- [x] 10. README
   - What it is, the lodash.set result with real numbers, how to install and run (MCP config, `autopsy`, `prove`), how Kiro was used, licence note that original packages are used only as test references under their own licences.
 
 - [ ] 11. (extra) Raise `lodash.pick` 4.4.0 the same way as task 8.
