@@ -41,7 +41,7 @@ Work in this order. Each task is small enough for one Kiro run in Default mode. 
   - [x] 6.3 `prove` tool: harness run, exploits, mutants, verdict (property test P5), report and index file.
     - _Requirements: 5.1 to 5.8_
 
-- [ ] 7. Hooks (create in Kiro's hook editor; they are saved under `.kiro/hooks/`)
+- [x] 7. Hooks (create in Kiro's hook editor; they are saved under `.kiro/hooks/`)
   - "Prove on save": when a file matching `crypt/*/risen/**/*.js` is saved, ask the agent to run `prove` for that package and report the headline numbers, explaining any counterexample.
   - "Rescan graveyard": when `demo/haunted-app/package.json` is saved, ask the agent to run `graveyard_scan` on it.
   - _Requirements: 8.2, 8.3_

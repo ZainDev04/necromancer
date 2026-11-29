@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Prove on save",
+      "trigger": "PostFileSave",
+      "action": {
+        "type": "agent",
+        "prompt": "A file in a risen package was saved. Run the necromancer prove tool for that package (the folder name under crypt/). Report the headline numbers: equivalence runs passed, exploits blocked, mutants caught, and the verdict. If there is a counterexample, explain in plain words what input breaks it and why."
+      },
+      "description": "Runs prove whenever risen code is saved.",
+      "matcher": "crypt[\\\\/][^\\\\/]+[\\\\/]risen[\\\\/].*\\.js$",
+      "enabled": true
+    }
+  ]
+}

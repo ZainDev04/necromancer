@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Rescan graveyard",
+      "trigger": "PostFileSave",
+      "action": {
+        "type": "agent",
+        "prompt": "The demo app's dependencies changed. Run the necromancer graveyard_scan tool on demo/haunted-app/package.json, save the result to site/data/graveyard.json, and list any package whose status changed."
+      },
+      "description": "Rescans the demo app when its dependencies change.",
+      "matcher": "demo[\\\\/]haunted-app[\\\\/]package\\.json$",
+      "enabled": true
+    }
+  ]
+}
