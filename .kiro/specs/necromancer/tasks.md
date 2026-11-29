@@ -21,7 +21,7 @@ Work in this order. Each task is small enough for one Kiro run in Default mode. 
   - Check in Kiro that the server shows as connected and lists the three tools.
   - _Requirements: 1.1, 1.2, 1.3, 1.4_
 
-- [ ] 4. `graveyard_scan`
+- [x] 4. `graveyard_scan`
   - Implement as in the design; run it on `demo/haunted-app/package.json`; commit the resulting `site/data/graveyard.json`.
   - _Requirements: 2.1 to 2.7_
 

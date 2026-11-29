@@ -41,7 +41,6 @@ test('unfinished tools return an error result and the server keeps running', asy
   const client = await connect();
   try {
     const calls = [
-      ['graveyard_scan', {}],
       ['autopsy', { name: 'lodash.set' }],
       ['prove', { name: 'lodash.set' }],
     ];

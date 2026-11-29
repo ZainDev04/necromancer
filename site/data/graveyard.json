@@ -1,0 +1,255 @@
+{
+  "scannedAt": "2026-11-29T11:13:45.526Z",
+  "project": "haunted-app",
+  "packages": [
+    {
+      "name": "request",
+      "range": "2.88.2",
+      "resolvedVersion": "2.88.2",
+      "latestVersion": "2.88.2",
+      "lastRelease": "2020-02-11T16:35:36.122Z",
+      "yearsSinceRelease": 6,
+      "weeklyDownloads": 13206421,
+      "deprecated": "request has been deprecated, see https://github.com/request/request/issues/3142",
+      "vulns": [
+        {
+          "id": "GHSA-p8p7-x288-28g6",
+          "aliases": [
+            "CVE-2023-28155"
+          ],
+          "summary": "Server-Side Request Forgery in Request"
+        }
+      ],
+      "status": "haunted",
+      "risen": false,
+      "error": null
+    },
+    {
+      "name": "lodash.pick",
+      "range": "4.4.0",
+      "resolvedVersion": "4.4.0",
+      "latestVersion": "4.4.0",
+      "lastRelease": "2016-08-13T17:43:20.352Z",
+      "yearsSinceRelease": 10,
+      "weeklyDownloads": 2176122,
+      "deprecated": "This package is deprecated. Use destructuring assignment syntax instead.",
+      "vulns": [
+        {
+          "id": "GHSA-p6mc-m468-83gw",
+          "aliases": [
+            "CVE-2020-8203"
+          ],
+          "summary": "Prototype Pollution in lodash"
+        }
+      ],
+      "status": "haunted",
+      "risen": false,
+      "error": null
+    },
+    {
+      "name": "lodash.set",
+      "range": "4.3.2",
+      "resolvedVersion": "4.3.2",
+      "latestVersion": "4.3.2",
+      "lastRelease": "2016-08-13T17:44:16.595Z",
+      "yearsSinceRelease": 10,
+      "weeklyDownloads": 1956262,
+      "deprecated": null,
+      "vulns": [
+        {
+          "id": "GHSA-p6mc-m468-83gw",
+          "aliases": [
+            "CVE-2020-8203"
+          ],
+          "summary": "Prototype Pollution in lodash"
+        }
+      ],
+      "status": "haunted",
+      "risen": false,
+      "error": null
+    },
+    {
+      "name": "xmldom",
+      "range": "0.6.0",
+      "resolvedVersion": "0.6.0",
+      "latestVersion": "0.6.0",
+      "lastRelease": "2021-04-17T16:41:51.033Z",
+      "yearsSinceRelease": 5,
+      "weeklyDownloads": 1529098,
+      "deprecated": null,
+      "vulns": [
+        {
+          "id": "GHSA-27p8-2357-5qqv",
+          "aliases": [
+            "CVE-2026-83608"
+          ],
+          "summary": "xmldom: DocType `name` Injection Bypasses requireWellFormed"
+        },
+        {
+          "id": "GHSA-2v35-w6hq-6mfw",
+          "aliases": [
+            "CVE-2026-41673"
+          ],
+          "summary": "xmldom: Uncontrolled recursion in XML serialization leads to DoS"
+        },
+        {
+          "id": "GHSA-4w3w-2rp5-g8jm",
+          "aliases": [
+            "CVE-2026-83605"
+          ],
+          "summary": "xmldom: Attribute name injection via setAttribute() bypasses requireWellFormed"
+        },
+        {
+          "id": "GHSA-5fg8-2547-mr8q",
+          "aliases": [
+            "CVE-2021-32796"
+          ],
+          "summary": "Misinterpretation of malicious XML input"
+        },
+        {
+          "id": "GHSA-6gmq-8vp8-gcm6",
+          "aliases": [
+            "CVE-2026-83610"
+          ],
+          "summary": "xmldom: XML fragment injection via invalid EntityReference.nodeName during requireWellFormed serialization"
+        },
+        {
+          "id": "GHSA-6h8r-xr42-gp59",
+          "aliases": [
+            "CVE-2026-83611"
+          ],
+          "summary": "xmldom: Parser silently accepts a not-well-formed end tag whose name is followed by a line break and trailing content"
+        },
+        {
+          "id": "GHSA-8344-3jmq-59r6",
+          "aliases": [
+            "CVE-2026-83613"
+          ],
+          "summary": "xmldom: Quadratic-time attribute deduplication"
+        },
+        {
+          "id": "GHSA-93r5-fhx6-vmg9",
+          "aliases": [
+            "CVE-2026-83614"
+          ],
+          "summary": "xmldom: Quadratic-time parsing via the malformed-input recovery path — `parseElementStartPart` re-scan and `normalize()` adjacent-text merge"
+        },
+        {
+          "id": "GHSA-965w-775f-mr7g",
+          "aliases": [
+            "CVE-2026-83615"
+          ],
+          "summary": "xmldom: Quadratic-memory consumption"
+        },
+        {
+          "id": "GHSA-c7q8-3ch8-vqpv",
+          "aliases": [
+            "CVE-2026-83616"
+          ],
+          "summary": "xmldom: Processing Instruction Target Injection Bypasses requireWellFormed"
+        },
+        {
+          "id": "GHSA-crh6-fp67-6883",
+          "aliases": [
+            "CVE-2022-39353"
+          ],
+          "summary": "xmldom allows multiple root nodes in a DOM"
+        },
+        {
+          "id": "GHSA-f6ww-3ggp-fr8h",
+          "aliases": [
+            "CVE-2026-41674"
+          ],
+          "summary": "xmldom has XML injection through unvalidated DocumentType serialization"
+        },
+        {
+          "id": "GHSA-j759-j44w-7fr8",
+          "aliases": [
+            "CVE-2026-41672"
+          ],
+          "summary": "xmldom has XML node injection through unvalidated comment serialization"
+        },
+        {
+          "id": "GHSA-w2rr-34g9-rvrj",
+          "aliases": [
+            "CVE-2026-83607"
+          ],
+          "summary": "xmldom: Element name injection via createElement() bypasses requireWellFormed"
+        },
+        {
+          "id": "GHSA-wh4c-j3r5-mjhp",
+          "aliases": [
+            "CVE-2026-34601"
+          ],
+          "summary": "xmldom: XML injection via unsafe CDATA serialization allows attacker-controlled markup insertion"
+        },
+        {
+          "id": "GHSA-x6wf-f3px-wcqx",
+          "aliases": [
+            "CVE-2026-41675"
+          ],
+          "summary": "xmldom has XML node injection through unvalidated processing instruction serialization"
+        }
+      ],
+      "status": "haunted",
+      "risen": false,
+      "error": null
+    },
+    {
+      "name": "querystring",
+      "range": "0.2.1",
+      "resolvedVersion": "0.2.1",
+      "latestVersion": "0.2.1",
+      "lastRelease": "2021-02-15T14:38:16.963Z",
+      "yearsSinceRelease": 5,
+      "weeklyDownloads": 16623463,
+      "deprecated": "The querystring API is considered Legacy. new code should use the URLSearchParams API instead.",
+      "vulns": [],
+      "status": "dead",
+      "risen": false,
+      "error": null
+    },
+    {
+      "name": "chalk",
+      "range": "^6.0.1",
+      "resolvedVersion": "6.0.1",
+      "latestVersion": "6.0.1",
+      "lastRelease": "2026-09-27T03:40:44.397Z",
+      "yearsSinceRelease": 0,
+      "weeklyDownloads": 614932484,
+      "deprecated": null,
+      "vulns": [],
+      "status": "alive",
+      "risen": false,
+      "error": null
+    },
+    {
+      "name": "zod",
+      "range": "^4.6.7",
+      "resolvedVersion": "4.6.7",
+      "latestVersion": "4.6.7",
+      "lastRelease": "2026-10-12T16:29:37.778Z",
+      "yearsSinceRelease": 0,
+      "weeklyDownloads": 434902994,
+      "deprecated": null,
+      "vulns": [],
+      "status": "alive",
+      "risen": false,
+      "error": null
+    },
+    {
+      "name": "express",
+      "range": "^5.3.0",
+      "resolvedVersion": "5.3.0",
+      "latestVersion": "5.3.0",
+      "lastRelease": "2026-10-09T12:56:54.505Z",
+      "yearsSinceRelease": 0,
+      "weeklyDownloads": 194683576,
+      "deprecated": null,
+      "vulns": [],
+      "status": "alive",
+      "risen": false,
+      "error": null
+    }
+  ]
+}
