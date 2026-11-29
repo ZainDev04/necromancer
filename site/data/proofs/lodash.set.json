@@ -1,7 +1,7 @@
 {
   "name": "lodash.set",
   "version": "4.3.2",
-  "provedAt": "2026-11-29T11:59:14.735Z",
+  "provedAt": "2026-11-29T12:03:42.595Z",
   "properties": [
     {
       "name": "default",
@@ -40,6 +40,8 @@
     "total": 12,
     "caught": 12,
     "score": 1,
+    "runs": 2000,
+    "seed": 42,
     "survivors": []
   },
   "passed": true

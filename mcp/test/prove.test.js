@@ -125,6 +125,8 @@ test('prove: a risen copy identical to the original passes', async () => {
   assert.equal(report.version, '1.0.0');
   assert.deepEqual(report.properties, [{ name: 'default', runs: 10000, passed: true, counterexample: null }]);
   assert.deepEqual(report.exploits, []);
+  assert.equal(report.mutation.runs, 2000);
+  assert.equal(report.mutation.seed, 42);
   assert.ok(report.mutation.total >= 5);
   assert.ok(report.mutation.score >= 0.8, JSON.stringify(report.mutation));
   assert.deepEqual(readIndex(root).packages, [folder]);

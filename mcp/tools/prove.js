@@ -12,7 +12,9 @@ const EXPLOIT_RUNNER = path.join(__dirname, '..', 'lib', 'exploit-runner.js');
 const HARNESS_TIMEOUT_MS = 10 * 60 * 1000;
 const EXPLOIT_TIMEOUT_MS = 30 * 1000;
 const MUTANT_TIMEOUT_MS = 60 * 1000;
-const MUTANT_RUNS = 300;
+const MUTANT_RUNS = 2000;
+/** Fixed so that the same code always gives the same mutation result. */
+const MUTANT_SEED = 42;
 const MAX_MUTANTS = 12;
 const MUTANT_CONCURRENCY = 4;
 const MAX_COUNTEREXAMPLE_CHARS = 3000;
@@ -108,9 +110,10 @@ function dedent(lines) {
 }
 
 /** Runs the equivalence harness and returns the per-property results. */
-async function runHarness(cryptDir, { runs, impl, timeoutMs }) {
+async function runHarness(cryptDir, { runs, impl, seed, timeoutMs }) {
   const env = { NECRO_RUNS: String(runs) };
   if (impl) env.NECRO_IMPL = impl;
+  if (seed !== undefined) env.NECRO_SEED = String(seed);
   // A seed or implementation left over in the caller's environment must not change the proof.
   const clean = { NECRO_IMPL: undefined, NECRO_SEED: undefined, ...env };
   const run = await runNode(['--test', '--test-reporter=tap', path.join('test', 'equivalence.test.js')], {
@@ -201,7 +204,7 @@ async function mapLimit(items, limit, work) {
 
 async function runMutation(cryptDir, folder, tmpRoot) {
   const risenFile = path.join(cryptDir, 'risen', 'index.js');
-  if (!fs.existsSync(risenFile)) return { total: 0, caught: 0, score: 0, survivors: [] };
+  if (!fs.existsSync(risenFile)) return { total: 0, caught: 0, score: 0, runs: MUTANT_RUNS, seed: MUTANT_SEED, survivors: [] };
   const mutants = pickEvenly(
     mutate(fs.readFileSync(risenFile, 'utf8')).filter((m) => isValidModuleSource(m.source)),
     MAX_MUTANTS
@@ -213,7 +216,7 @@ async function runMutation(cryptDir, folder, tmpRoot) {
       const dir = path.join(base, `m${index}`);
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(path.join(dir, 'index.js'), mutant.source);
-      const run = await runHarness(cryptDir, { runs: MUTANT_RUNS, impl: dir, timeoutMs: MUTANT_TIMEOUT_MS });
+      const run = await runHarness(cryptDir, { runs: MUTANT_RUNS, impl: dir, seed: MUTANT_SEED, timeoutMs: MUTANT_TIMEOUT_MS });
       return run.timedOut || run.code !== 0;
     });
     const survivors = mutants.filter((_, i) => !outcomes[i]).map((m) => ({ operator: m.id, line: m.line }));
@@ -222,6 +225,8 @@ async function runMutation(cryptDir, folder, tmpRoot) {
       total: mutants.length,
       caught,
       score: mutants.length ? Math.round((caught / mutants.length) * 10000) / 10000 : 0,
+      runs: MUTANT_RUNS,
+      seed: MUTANT_SEED,
       survivors,
     };
   } finally {
@@ -257,7 +262,7 @@ function summarise(report, file) {
     lines.push(`Exploit ${e.id} (${e.cve}): original ${e.original}, risen ${e.risen}${e.error ? ` [${e.error}]` : ''}`);
   }
   const m = report.mutation;
-  lines.push(`Mutants caught: ${m.caught} of ${m.total}${m.total ? ` (score ${m.score})` : ''}.`);
+  lines.push(`Mutants caught: ${m.caught} of ${m.total}${m.total ? ` (score ${m.score}, ${m.runs} runs each, seed ${m.seed})` : ''}.`);
   if (m.survivors.length) lines.push(`  Survivors: ${m.survivors.map((s) => `${s.operator} at line ${s.line}`).join(', ')}`);
   lines.push(`Report written to ${file}`);
   return lines.join('\n');
