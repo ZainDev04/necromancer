@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -37,14 +37,14 @@ test('server lists exactly the three tools with input schemas', async () => {
   }
 });
 
-test('unfinished tools return an error result and the server keeps running', async () => {
+test('a tool failure returns an error result and the server keeps running', async () => {
   const client = await connect();
   try {
-    const calls = [['prove', { name: 'lodash.set' }]];
+    const calls = [['prove', { name: 'no-such-crypt-folder' }]];
     for (const [name, args] of calls) {
       const result = await client.callTool({ name, arguments: args });
       assert.equal(result.isError, true, name);
-      assert.match(result.content[0].text, /not implemented yet/, name);
+      assert.match(result.content[0].text, /Run autopsy/, name);
     }
     // Still alive after the errors.
     const { tools } = await client.listTools();

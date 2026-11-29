@@ -1,4 +1,4 @@
-﻿# Implementation Plan
+# Implementation Plan
 
 Work in this order. Each task is small enough for one Kiro run in Default mode. Run `npm test` after every task. Tasks marked (extra) are cut first if time or credits run short.
 
@@ -33,12 +33,12 @@ Work in this order. Each task is small enough for one Kiro run in Default mode. 
   - [x] 5.3 Run `autopsy` for `lodash.set` 4.3.2 and check the crypt folder and spec skeleton.
     - _Requirements: 3.1 to 3.6_
 
-- [ ] 6. `prove`
-  - [ ] 6.1 `mcp/lib/mutate.js` with operators M1 to M7; property test P4.
+- [x] 6. `prove`
+  - [x] 6.1 `mcp/lib/mutate.js` with operators M1 to M7; property test P4.
     - _Requirements: 5.4_
-  - [ ] 6.2 `mcp/lib/exploit-runner.js` (child process, prototype snapshot).
+  - [x] 6.2 `mcp/lib/exploit-runner.js` (child process, prototype snapshot).
     - _Requirements: 5.2, 5.3, 5.8_
-  - [ ] 6.3 `prove` tool: harness run, exploits, mutants, verdict (property test P5), report and index file.
+  - [x] 6.3 `prove` tool: harness run, exploits, mutants, verdict (property test P5), report and index file.
     - _Requirements: 5.1 to 5.8_
 
 - [ ] 7. Hooks (create in Kiro's hook editor; they are saved under `.kiro/hooks/`)
