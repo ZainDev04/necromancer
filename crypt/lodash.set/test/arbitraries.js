@@ -93,9 +93,14 @@ const rawPathArb = fc
 
 const stringPathArb = fc.oneof({ weight: 4, arbitrary: structuredPathArb }, { weight: 1, arbitrary: rawPathArb }, { weight: 2, arbitrary: keyArb });
 
+/** Values on both sides of Number.MAX_SAFE_INTEGER, as numbers and as digit strings. They decide whether a key counts as an array index. */
+const BOUNDARY_NUMBERS = [9007199254740990, 9007199254740991, 9007199254740992];
+const boundaryArb = fc.constantFrom(...BOUNDARY_NUMBERS, ...BOUNDARY_NUMBERS.map(String));
+
 const pathNumberArb = fc.oneof(
-  fc.constantFrom(0, -0, 1, 2, 3, 10, -1, 1.5, NaN, Infinity, 9007199254740991),
-  fc.integer({ min: -3, max: 12 })
+  { weight: 1, arbitrary: fc.constantFrom(0, -0, 1, 2, 3, 10, -1, 1.5, NaN, Infinity, 9007199254740991) },
+  { weight: 1, arbitrary: fc.integer({ min: -3, max: 12 }) },
+  { weight: 3, arbitrary: boundaryArb }
 );
 
 /** Symbols are valid path elements. The tagged object looks like a symbol to Object.prototype.toString. */
