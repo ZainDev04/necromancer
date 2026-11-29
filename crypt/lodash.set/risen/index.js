@@ -4,6 +4,7 @@
  * lodash.set, rewritten for Necromancer.
  * Behaves like lodash.set 4.3.2 except that it refuses to walk through the
  * keys `__proto__`, `constructor` and `prototype` (CVE-2020-8203).
+ * Advisory: https://github.com/advisories/GHSA-p6mc-m468-83gw
  */
 
 const MAX_SAFE_INTEGER = Number.MAX_SAFE_INTEGER;
