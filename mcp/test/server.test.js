@@ -83,6 +83,83 @@ test('findRepoRoot finds a user project folder with its own .kiro directory', ()
   }
 });
 
+const fs = require('node:fs');
+const os = require('node:os');
+const { resolveProjectRoot } = require('../server');
+
+function tempProject(marker = 'package.json') {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'necromancer-root-'));
+  if (marker === 'package.json') fs.writeFileSync(path.join(dir, marker), '{}');
+  else if (marker) fs.mkdirSync(path.join(dir, marker));
+  return dir;
+}
+
+test('projectRoot is used when valid', async () => {
+  const withPackage = tempProject();
+  const withKiro = tempProject('.kiro');
+  try {
+    assert.equal(await resolveProjectRoot({ projectRoot: withPackage, cwd: os.homedir() }), withPackage);
+    assert.equal(await resolveProjectRoot({ projectRoot: withKiro, cwd: os.homedir() }), withKiro);
+  } finally {
+    fs.rmSync(withPackage, { recursive: true, force: true });
+    fs.rmSync(withKiro, { recursive: true, force: true });
+  }
+});
+
+test('projectRoot must be absolute, existing and a project folder', async () => {
+  const empty = tempProject(null);
+  try {
+    await assert.rejects(resolveProjectRoot({ projectRoot: 'relative/folder' }), /absolute path/);
+    await assert.rejects(resolveProjectRoot({ projectRoot: path.join(empty, 'missing') }), /not an existing folder/);
+    await assert.rejects(resolveProjectRoot({ projectRoot: empty }), /not a project folder/);
+  } finally {
+    fs.rmSync(empty, { recursive: true, force: true });
+  }
+});
+
+test('the first file:// client root is used, with the same check', async () => {
+  const project = tempProject();
+  const empty = tempProject(null);
+  try {
+    const { pathToFileURL } = require('node:url');
+    const roots = async () => ['https://example.com', pathToFileURL(project).href];
+    assert.equal(await resolveProjectRoot({ listRoots: roots, cwd: os.homedir() }), project);
+    const bad = async () => [pathToFileURL(empty).href];
+    await assert.rejects(resolveProjectRoot({ listRoots: bad }), /not a project folder/);
+    // A failing roots call falls through to the working directory.
+    const failing = async () => { throw new Error('no roots'); };
+    assert.equal(await resolveProjectRoot({ listRoots: failing, cwd: repoRoot }), repoRoot);
+  } finally {
+    fs.rmSync(project, { recursive: true, force: true });
+    fs.rmSync(empty, { recursive: true, force: true });
+  }
+});
+
+test('the working-directory fallback refuses the home folder and power folders', async () => {
+  const home = tempProject('.kiro');
+  const power = path.join(home, '.kiro', 'powers', 'installed', 'power');
+  fs.mkdirSync(power, { recursive: true });
+  try {
+    await assert.rejects(resolveProjectRoot({ cwd: home, home }), /Pass projectRoot/);
+    await assert.rejects(resolveProjectRoot({ cwd: power, home }), /Pass projectRoot/);
+    await assert.rejects(resolveProjectRoot({ cwd: power, home: os.tmpdir() }), /Pass projectRoot/);
+    assert.equal(await resolveProjectRoot({ cwd: path.join(repoRoot, 'mcp'), home }), repoRoot);
+  } finally {
+    fs.rmSync(home, { recursive: true, force: true });
+  }
+});
+
+test('a tool call with a bad projectRoot returns an error result', async () => {
+  const client = await connect();
+  try {
+    const result = await client.callTool({ name: 'prove', arguments: { name: 'x', projectRoot: 'relative' } });
+    assert.equal(result.isError, true);
+    assert.match(result.content[0].text, /absolute path/);
+  } finally {
+    await client.close();
+  }
+});
+
 test('findRepoRoot walks up to the folder containing .kiro', () => {
   assert.equal(findRepoRoot(path.join(repoRoot, 'mcp', 'lib')), repoRoot);
   assert.throws(() => findRepoRoot(path.parse(repoRoot).root), /Could not find the repository root/);

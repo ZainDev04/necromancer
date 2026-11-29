@@ -5,7 +5,7 @@ description: Raise an abandoned or vulnerable npm dependency from the dead. Scan
 
 # Raise a package
 
-This skill uses the three tools of the necromancer MCP server: `graveyard_scan`, `autopsy` and `prove`. The server finds your project from the folder Kiro is open in, so open the project you want to fix.
+This skill uses the three tools of the necromancer MCP server: `graveyard_scan`, `autopsy` and `prove`. **Always pass `projectRoot` in every tool call, set to the absolute path of the workspace folder open in Kiro.** Without it the server cannot tell which project to write `crypt/` and `site/` into, and it refuses to guess.
 
 ## Workflow
 

@@ -4,8 +4,7 @@
     "necromancer": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "github:ZainDev04/necromancer"],
-      "autoApprove": ["graveyard_scan", "prove"]
+      "args": ["-y", "github:ZainDev04/necromancer"]
     }
   }
 }
