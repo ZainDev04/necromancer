@@ -4,9 +4,11 @@ Raise abandoned npm packages from the dead with Kiro, and prove they still behav
 
 Built for Kiroween 2026 (Resurrection category).
 
-## Live page
+## Live page, video and submission
 
-The Graveyard page is at https://zaindev04.github.io/necromancer/
+- Graveyard page: https://zaindev04.github.io/necromancer/
+- Demo video (1:44): https://youtu.be/5JH--3fxxaw
+- Devpost: https://devpost.com/software/necromancer-mn62zc
 
 ## Result: lodash.set 4.3.2
 
