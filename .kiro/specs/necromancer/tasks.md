@@ -46,12 +46,12 @@ Work in this order. Each task is small enough for one Kiro run in Default mode. 
   - "Rescan graveyard": when `demo/haunted-app/package.json` is saved, ask the agent to run `graveyard_scan` on it.
   - _Requirements: 8.2, 8.3_
 
-- [ ] 8. Raise `lodash.set`
-  - [ ] 8.1 Read the original fully; complete `.kiro/specs/resurrect-lodash.set/requirements.md` (every behaviour, the security change with CVE-2020-8203).
+- [x] 8. Raise `lodash.set`
+  - [x] 8.1 Read the original fully; complete `.kiro/specs/resurrect-lodash.set/requirements.md` (every behaviour, the security change with CVE-2020-8203).
     - _Requirements: 6.1_
-  - [ ] 8.2 Complete `test/arbitraries.js` (objects and arrays nested up to depth 4; string paths with dots, brackets, quotes, escapes and numbers; array paths of strings and numbers; values including `NaN`, `-0` and `undefined`; keys that can never form `__proto__`, `constructor` or `prototype`) and `test/exploits.js` (string path, array path, bracket path, `constructor.prototype` path).
+  - [x] 8.2 Complete `test/arbitraries.js` (objects and arrays nested up to depth 4; string paths with dots, brackets, quotes, escapes and numbers; array paths of strings and numbers; values including `NaN`, `-0` and `undefined`; keys that can never form `__proto__`, `constructor` or `prototype`) and `test/exploits.js` (string path, array path, bracket path, `constructor.prototype` path).
     - _Requirements: 4.1, 6.1_
-  - [ ] 8.3 Write `risen/index.js` following the necromancy rules, and `risen/LICENSE`. The hook runs `prove`; fix until `passed` is true. Add notes under "Behaviours found by testing".
+  - [x] 8.3 Write `risen/index.js` following the necromancy rules, and `risen/LICENSE`. The hook runs `prove`; fix until `passed` is true. Add notes under "Behaviours found by testing".
     - _Requirements: 6.1, 6.2, 6.3_
 
 - [ ] 9. Graveyard page

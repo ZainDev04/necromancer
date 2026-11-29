@@ -1,0 +1,51 @@
+{
+  "name": "lodash.set",
+  "version": "4.3.2",
+  "provedAt": "2026-11-29T11:53:05.793Z",
+  "properties": [
+    {
+      "name": "default",
+      "runs": 10000,
+      "passed": true,
+      "counterexample": null
+    }
+  ],
+  "exploits": [
+    {
+      "id": "proto-path-string",
+      "cve": "CVE-2020-8203",
+      "original": "attacked",
+      "risen": "blocked"
+    },
+    {
+      "id": "proto-path-array",
+      "cve": "CVE-2020-8203",
+      "original": "attacked",
+      "risen": "blocked"
+    },
+    {
+      "id": "proto-path-bracket",
+      "cve": "CVE-2020-8203",
+      "original": "attacked",
+      "risen": "blocked"
+    },
+    {
+      "id": "constructor-prototype-path",
+      "cve": "CVE-2020-8203",
+      "original": "attacked",
+      "risen": "blocked"
+    }
+  ],
+  "mutation": {
+    "total": 12,
+    "caught": 11,
+    "score": 0.9167,
+    "survivors": [
+      {
+        "operator": "M3",
+        "line": 89
+      }
+    ]
+  },
+  "passed": true
+}
