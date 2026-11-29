@@ -55,9 +55,9 @@ Work in this order. Each task is small enough for one Kiro run in Default mode. 
     - _Requirements: 6.1, 6.2, 6.3_
 
 - [ ] 9. Graveyard page
-  - [ ] 9.1 `site/index.html`, `style.css`, `app.js` as in the design, reading the committed data files.
+  - [x] 9.1 `site/index.html`, `style.css`, `app.js` as in the design, reading the committed data files.
     - _Requirements: 7.1, 7.2, 7.3, 7.5_
-  - [ ] 9.2 Accessibility pass: keyboard, contrast, 360 px width, reduced motion.
+  - [x] 9.2 Accessibility pass: keyboard, contrast, 360 px width, reduced motion.
     - _Requirements: 7.4_
   - [ ] 9.3 `.github/workflows/pages.yml`; enable GitHub Pages (source: GitHub Actions); check the live page.
     - _Requirements: 7.6_
