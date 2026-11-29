@@ -58,8 +58,11 @@ A package counts as risen only if it passes all three checks:
 git clone https://github.com/ZainDev04/necromancer.git
 cd necromancer
 npm install
+npm install --prefix crypt/lodash.set
 npm test
 ```
+
+The second install puts the original lodash.set 4.3.2 into `crypt/lodash.set/node_modules/`, which `prove` compares the risen code against. Running `autopsy` on lodash.set does the same.
 
 Open the folder in Kiro. It reads `.kiro/settings/mcp.json` and starts the server:
 
