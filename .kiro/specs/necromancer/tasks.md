@@ -54,12 +54,12 @@ Work in this order. Each task is small enough for one Kiro run in Default mode. 
   - [x] 8.3 Write `risen/index.js` following the necromancy rules, and `risen/LICENSE`. The hook runs `prove`; fix until `passed` is true. Add notes under "Behaviours found by testing".
     - _Requirements: 6.1, 6.2, 6.3_
 
-- [ ] 9. Graveyard page
+- [x] 9. Graveyard page
   - [x] 9.1 `site/index.html`, `style.css`, `app.js` as in the design, reading the committed data files.
     - _Requirements: 7.1, 7.2, 7.3, 7.5_
   - [x] 9.2 Accessibility pass: keyboard, contrast, 360 px width, reduced motion.
     - _Requirements: 7.4_
-  - [ ] 9.3 `.github/workflows/pages.yml`; enable GitHub Pages (source: GitHub Actions); check the live page.
+  - [x] 9.3 `.github/workflows/pages.yml`; enable GitHub Pages (source: GitHub Actions); check the live page.
     - _Requirements: 7.6_
 
 - [ ] 10. README
