@@ -15,6 +15,7 @@ The Graveyard page is at https://zaindev04.github.io/necromancer/
 - Equivalence: 10,000 of 10,000 random inputs gave the same result and the same changes to the arguments as the original.
 - Exploits: 4 of 4 attacks for CVE-2020-8203 work on the original and are blocked on the risen version.
 - Mutation: the tests caught 12 of 12 broken copies of the risen code (2,000 runs per mutant, seed 42). No mutant survived.
+
 ## The problem
 
 Many projects depend on npm packages that nobody maintains any more. Some have known security holes that will never get a fix. Rewriting one by hand is risky, because other code depends on its exact behaviour, including the odd edge cases.
