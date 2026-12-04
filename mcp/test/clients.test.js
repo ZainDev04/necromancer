@@ -133,6 +133,13 @@ test('timeout: a call that never answers fails with a plain message', async () =
       init.signal.addEventListener('abort', () => reject(init.signal.reason));
     });
   const fetch = fakeFetch(hang, hang);
-  await assert.rejects(fetchWeeklyDownloads('a', fast(fetch)), /did not answer within/);
+  // AbortSignal.timeout does not keep the process alive. In the MCP server the open stdio does;
+  // here this interval does, or the test runner may end the test before the timeout fires.
+  const keepAlive = setInterval(() => {}, 1000);
+  try {
+    await assert.rejects(fetchWeeklyDownloads('a', fast(fetch)), /did not answer within/);
+  } finally {
+    clearInterval(keepAlive);
+  }
   assert.equal(fetch.calls.length, 2);
 });
