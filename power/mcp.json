@@ -4,7 +4,7 @@
     "necromancer": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "github:ZainDev04/necromancer"]
+      "args": ["-y", "github:ZainDev04/necromancer#v1.0.0"]
     }
   }
 }

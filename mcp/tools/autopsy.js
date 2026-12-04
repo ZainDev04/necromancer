@@ -11,7 +11,7 @@ const { queryVulns } = require('../lib/osv-client');
 
 const TEMPLATES = path.join(__dirname, '..', 'templates');
 const INSTALL_TIMEOUT_MS = 120000;
-const FAST_CHECK_RANGE = '^3.23.2';
+const FAST_CHECK_RANGE = '^4.11.0';
 const LICENSE_FILES = ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'LICENCE', 'LICENCE.md', 'LICENSE-MIT'];
 const MAX_LICENSE_CHARS = 6000;
 
@@ -54,7 +54,7 @@ function cleanNpmEnv(env) {
 function npmInstall(cwd) {
   return new Promise((resolve, reject) => {
     // On Windows npm is a .cmd file, which only cmd.exe can start. The arguments are fixed text.
-    const installArgs = ['install', '--no-audit', '--no-fund', '--loglevel=error'];
+    const installArgs = ['install', '--ignore-scripts', '--no-audit', '--no-fund', '--loglevel=error'];
     const [command, args] =
       process.platform === 'win32'
         ? ['cmd.exe', ['/d', '/s', '/c', `npm.cmd ${installArgs.join(' ')}`]]

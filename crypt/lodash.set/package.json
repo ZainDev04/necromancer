@@ -8,6 +8,6 @@
     "original": "npm:lodash.set@4.3.2"
   },
   "devDependencies": {
-    "fast-check": "^3.23.2"
+    "fast-check": "^4.11.0"
   }
 }

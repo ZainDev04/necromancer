@@ -146,7 +146,7 @@ const packageName = z
 
 /** Builds the MCP server with its three tools registered. */
 function createServer() {
-  const server = new McpServer({ name: 'necromancer', version: '0.1.0' });
+  const server = new McpServer({ name: 'necromancer', version: '1.0.0' });
   const getListRoots = () =>
     server.server.getClientCapabilities()?.roots
       ? async () => (await server.server.listRoots()).roots.map((root) => root.uri)

@@ -1,6 +1,6 @@
 ---
 name: raise-a-package
-description: Raise an abandoned or vulnerable npm dependency from the dead. Scans a project for dead packages, writes a spec, rewrites the package as clean modern code, and proves with property-based tests that it behaves the same except for its known security hole. Use when a dependency is unmaintained, deprecated or has an open CVE.
+description: Raise an abandoned or vulnerable npm dependency from the dead. Scans a project for dead packages, writes a spec, rewrites the package as clean modern code, and tests with 10,000 random inputs that it behaves the same except for its known security hole. Use when a dependency is unmaintained, deprecated or has an open CVE.
 ---
 
 # Raise a package

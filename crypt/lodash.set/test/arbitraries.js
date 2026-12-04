@@ -107,7 +107,21 @@ const pathNumberArb = fc.oneof(
 const taggedArb = fc.constant({ [Symbol.toStringTag]: 'Symbol' });
 const symbolLikeArb = fc.oneof(fc.constantFrom(Symbol('s'), Symbol.for('t')), taggedArb);
 
-const pathElementArb = fc.oneof({ weight: 6, arbitrary: keyArb }, { weight: 4, arbitrary: pathNumberArb }, { weight: 1, arbitrary: symbolLikeArb });
+/**
+ * Objects whose valueOf and toString give different safe keys. The original turns a
+ * path element into a key with `value + ''`, which calls valueOf first, so the risen
+ * code must do the same.
+ */
+const twoFacedArb = fc
+  .tuple(fc.constantFrom('a', 'b', '0'), fc.constantFrom('c', 'd', '1'))
+  .map(([fromValueOf, fromToString]) => ({ valueOf: () => fromValueOf, toString: () => fromToString }));
+
+const pathElementArb = fc.oneof(
+  { weight: 6, arbitrary: keyArb },
+  { weight: 4, arbitrary: pathNumberArb },
+  { weight: 1, arbitrary: symbolLikeArb },
+  { weight: 1, arbitrary: twoFacedArb }
+);
 
 const arrayPathArb = fc.array(pathElementArb, { maxLength: 5 });
 

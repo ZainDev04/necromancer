@@ -11,7 +11,7 @@ In Kiro, open the Powers panel and choose **Add Custom Power**. Then use one of 
 
 ## Requirements
 
-- Node.js 22 or newer. The MCP server starts with `npx -y github:ZainDev04/necromancer`.
+- Node.js 22 or newer. The MCP server starts with `npx -y github:ZainDev04/necromancer#v1.0.0`, the tagged release.
 - A project folder open in Kiro that contains a `.kiro` directory. The server writes `crypt/` and `site/data/` there.
 
 ## Use

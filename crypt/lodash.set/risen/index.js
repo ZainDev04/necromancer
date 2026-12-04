@@ -116,6 +116,16 @@ function assignValue(target, key, value) {
 }
 
 /**
+ * Runs JavaScript's own property-key conversion once, so the blocked-key check
+ * sees the exact key the assignment will use.
+ * @param {unknown} value
+ * @returns {string | symbol}
+ */
+function toPropertyKey(value) {
+  return Reflect.ownKeys({ [/** @type {any} */ (value)]: undefined })[0];
+}
+
+/**
  * Sets the value at `path` of `object`, creating missing parts: an array where the next key looks
  * like an index, an object otherwise. Changes `object` in place.
  * Paths through `__proto__`, `constructor` or `prototype` stop the walk and change nothing further.
@@ -132,7 +142,7 @@ function set(object, path, value) {
   let nested = object;
 
   for (let index = 0; nested != null && index <= lastIndex; index++) {
-    const key = toKey(keys[index]);
+    const key = toPropertyKey(toKey(keys[index]));
     if (BLOCKED_KEYS.has(/** @type {string} */ (key))) return object;
 
     let newValue = value;

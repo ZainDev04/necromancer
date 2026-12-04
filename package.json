@@ -1,6 +1,6 @@
 {
   "name": "necromancer",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Raises abandoned npm packages from the dead and proves the rewrite behaves the same.",
   "license": "MIT",

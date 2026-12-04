@@ -1,6 +1,8 @@
 # Necromancer
 
-Raise abandoned npm packages from the dead with Kiro, and prove they still behave the same.
+[![Tests](https://github.com/ZainDev04/necromancer/actions/workflows/test.yml/badge.svg)](https://github.com/ZainDev04/necromancer/actions/workflows/test.yml)
+
+Raise abandoned npm packages from the dead with Kiro, and test with 10,000 random inputs that they still behave the same, minus the security hole.
 
 Built for Kiroween 2026 (Resurrection category).
 
@@ -14,9 +16,10 @@ Built for Kiroween 2026 (Resurrection category).
 
 `lodash.set` 4.3.2 has 1,956,262 downloads a week. Its last release was 10 years ago. The numbers below come from `site/data/graveyard.json` and `site/data/proofs/lodash.set.json`.
 
-- Equivalence: 10,000 of 10,000 random inputs gave the same result and the same changes to the arguments as the original.
+- Equivalence: tested with 10,000 random inputs. All 10,000 gave the same result and the same changes to the arguments as the original.
+- One difference, on purpose: the risen version behaves the same except that it blocks the keys `__proto__`, `constructor` and `prototype`, as upstream lodash's own fix does. So `set({}, 'constructor', 1)` changes nothing, while the original sets the property.
 - Exploits: 4 of 4 attacks for CVE-2020-8203 work on the original and are blocked on the risen version.
-- Mutation: the tests caught 12 of 12 broken copies of the risen code (2,000 runs per mutant, seed 42). No mutant survived.
+- Mutation: there are 38 possible broken copies (mutants) of the risen code, and the tests catch all 38 (2,000 runs per mutant, seed 42). `prove` samples 12 of them on each run, and catches 12 of 12.
 
 ## The problem
 
@@ -101,7 +104,7 @@ Both hooks are in `.kiro/hooks/` and run when a file is saved.
 
 ## Install as a Kiro Power
 
-We also ship Necromancer as a Kiro Power. See [power/README.md](power/README.md) for the install steps.
+We also ship Necromancer as a Kiro Power. See [power/README.md](power/README.md) for the install steps. The power starts the server from the `v1.0.0` tag, so it runs exactly the submitted code.
 
 ## Repository layout
 
@@ -127,6 +130,12 @@ The equivalence property passed with 10,000 runs on the first full proof. The mu
 - NaN equality was untested. A mutant that treated an existing number as equal to a stored `NaN` survived. We added a value generator in which `NaN`, `-0` and `undefined` are common.
 - Two redundant branches in the original could not be told apart from the new code by any input. We removed them from the risen code and did not weaken a test.
 - Read-only properties. The original is sloppy-mode code, so a strict-mode rewrite would throw where the original does not. We generate read-only properties, and the risen code uses `Reflect.set` to match.
+- Keys that look like something else. After the submission we ran all 38 mutants instead of the sample of 12. One survived: it only changed the result for a path key that is an object whose `valueOf()` and `toString()` give different strings. We added such keys to the generators, and now all 38 are caught. The same review found that an object posing as a symbol, with `toString()` returning `__proto__`, got past the blocked-key check. The risen code now converts every key the way JavaScript's own assignment does before it checks it, and the bypass is closed.
+
+## What's next
+
+- Raise `lodash.pick` 4.4.0. It is already in the graveyard with the same CVE (CVE-2020-8203) listed in OSV. The lodash.set attack does not reproduce on it, because `pick` cannot follow deep paths, so its proof needs its own exploits.
+- Raise `xmldom`, which has 16 known vulnerabilities.
 ## Team
 
 - Shaikh Muhammad Zain ([ZainDev04](https://github.com/ZainDev04))
